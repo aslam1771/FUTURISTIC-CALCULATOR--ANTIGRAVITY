@@ -1,0 +1,148 @@
+:root {
+    --bg-color: #050510;
+    --calc-bg: rgba(20, 20, 35, 0.6);
+    --display-bg: rgba(0, 0, 0, 0.3);
+    --text-color: #0ff0fc;
+    --text-secondary: #b3b3b3;
+    --btn-bg: rgba(255, 255, 255, 0.05);
+    --btn-hover: rgba(0, 255, 255, 0.2);
+    --operator-color: #ff00ff;
+    --delete-color: #ff3333;
+    --equals-bg: linear-gradient(135deg, #00c6ff, #0072ff);
+    --glow-modal: 0 0 20px rgba(0, 255, 255, 0.2);
+    --font-stack: 'Orbitron', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 20%);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.calculator-container {
+    position: relative;
+    padding: 2px;
+    background: linear-gradient(45deg, #00ffee, #ff00ff, #00ffee);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    animation: border-glow 5s linear infinite;
+}
+
+@keyframes border-glow {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+.calculator {
+    background: var(--calc-bg);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    padding: 20px;
+    width: 320px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.display {
+    background: var(--display-bg);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100px;
+    box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.previous-operand {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    min-height: 1.2rem;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.current-operand {
+    color: var(--text-color);
+    font-size: 2rem;
+    font-weight: 700;
+    word-wrap: break-word;
+    word-break: break-all;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    background: var(--btn-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: var(--font-stack);
+    font-size: 1.2rem;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    outline: none;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+    transform: translateY(-2px);
+    border-color: var(--text-color);
+}
+
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.4);
+}
+
+.btn.operator {
+    color: var(--operator-color);
+    text-shadow: 0 0 5px var(--operator-color);
+    font-weight: bold;
+}
+
+.btn.span-two {
+    grid-column: span 2;
+}
+
+.btn[data-action="all-clear"], .btn[data-action="delete"] {
+    color: var(--delete-color);
+    text-shadow: 0 0 5px var(--delete-color);
+}
+
+.btn.equals {
+    background: var(--equals-bg);
+    border: none;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(0, 114, 255, 0.5);
+}
+
+.btn.equals:hover {
+    box-shadow: 0 0 25px rgba(0, 114, 255, 0.8);
+    transform: scale(1.02);
+}
